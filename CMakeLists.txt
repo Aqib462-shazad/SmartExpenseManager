@@ -12,6 +12,7 @@ add_executable(SmartExpenseManager
     src/main.cpp
     src/Transaction.cpp
     src/TransactionManager.cpp
+    src/TransactionFactory.cpp
 )
 
 target_include_directories(SmartExpenseManager PRIVATE include)
@@ -22,6 +23,7 @@ enable_testing()
 add_executable(TransactionTests
     tests/TransactionTests.cpp
     src/Transaction.cpp
+    src/TransactionFactory.cpp
 )
 
 target_include_directories(TransactionTests PRIVATE include)

@@ -1,4 +1,6 @@
 
+
+#include "TransactionFactory.h"
 #include "Transaction.h"
 #include "TransactionManager.h"
 
@@ -7,7 +9,11 @@
 
 int main() {
 
+    
     TransactionManager manager;
+
+    IncomeFactory incomeFactory;
+    ExpenseFactory expenseFactory;
 
     int choice;
 
@@ -65,16 +71,15 @@ int main() {
                 continue;
             }
 
-            TransactionType type =
-                (choice == 1)
-                ? TransactionType::Income
-                : TransactionType::Expense;
+         Transaction transaction = (choice == 1)
+    ? incomeFactory.createTransaction(
+        amount, category, description
+      )
+    : expenseFactory.createTransaction(
+        amount, category, description
+      );
 
-            Transaction transaction(
-                type, amount, category, description
-            );
-
-            manager.addTransaction(transaction);
+manager.addTransaction(transaction);
         }
 
         else if (choice == 3) {
