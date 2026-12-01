@@ -1,60 +1,153 @@
-# Smart Expense & Budget Management System
+# Smart Expense Manager
 
-A beginner-friendly C++17 project demonstrating object-oriented programming,
-SOLID principles, and Gang of Four design patterns.
+A console-based Smart Expense Management System developed in C++17. The project demonstrates Object-Oriented Programming (OOP), SOLID principles, software design patterns, and unit testing.
 
-## Current progress
+## Features
 
-- Initial CMake project structure
-- Transaction class for income and expenses
-- Basic transaction validation
-- Initial unit tests using CTest
+- Add income transactions.
+- Add expense transactions.
+- View all recorded transactions.
+- Calculate total income.
+- Calculate total expenses.
+- Display current financial balance.
+- Validate transaction amounts and categories.
+- Use Factory Method Design Pattern to create income and expense transactions.
+- Unit testing using CTest.
+
+## Technologies Used
+
+- **Programming Language:** C++17
+- **Build System:** CMake 3.16+
+- **Compiler:** GCC, Clang, or MSVC
+- **Testing Framework:** CTest with C++ assertions
+- **Version Control:** Git and GitHub
+- **Design Pattern:** Factory Method
+
+## Design Pattern
+
+### Factory Method Pattern
+
+The project implements the Factory Method Design Pattern to create different types of transactions.
+
+The implementation includes:
+
+- `TransactionFactory`: Abstract factory class.
+- `IncomeFactory`: Creates income transactions.
+- `ExpenseFactory`: Creates expense transactions.
+
+Both concrete factories implement the `createTransaction()` method and return the appropriate transaction type.
+
+This separates transaction creation from the main application logic and makes the code easier to extend.
+
+## Project Structure
+
+```text
+SmartExpenseManager/
+│
+├── include/
+│   ├── Transaction.h
+│   ├── TransactionFactory.h
+│   └── TransactionManager.h
+│
+├── src/
+│   ├── main.cpp
+│   ├── Transaction.cpp
+│   ├── TransactionFactory.cpp
+│   └── TransactionManager.cpp
+│
+├── tests/
+│   └── TransactionTests.cpp
+│
+├── .gitignore
+├── CMakeLists.txt
+└── README.md
+```
 
 ## Requirements
 
-- C++17 compiler (GCC, Clang, or MSVC)
-- CMake 3.16 or newer
+- C++17 compatible compiler (GCC, Clang, or MSVC).
+- CMake version 3.16 or newer.
+- Git (optional, for cloning the repository).
 
-## Build
+## Build Instructions
 
-From the project root:
+Clone the repository:
+
+```bash
+git clone https://github.com/Aqib462-shazad/SmartExpenseManager.git
+cd SmartExpenseManager
+```
+
+Configure the project:
 
 ```bash
 cmake -S . -B build
+```
+
+Build the application:
+
+```bash
 cmake --build build
 ```
 
-## Run the application
+## Run the Application
+
+On Windows (PowerShell):
+
+```powershell
+.\build\SmartExpenseManager.exe
+```
+
+On Linux:
 
 ```bash
 ./build/SmartExpenseManager
 ```
 
-On Windows, the executable may be located at:
+## Run Unit Tests
 
-```text
-build/Debug/SmartExpenseManager.exe
-```
+The project includes unit tests for transaction validation and Factory Method implementation.
 
-or:
-
-```text
-build/SmartExpenseManager.exe
-```
-
-depending on the generator.
-
-## Run unit tests
+Run the tests using:
 
 ```bash
 ctest --test-dir build --output-on-failure
 ```
 
-## Planned design patterns
+The tests cover:
 
-- Factory Method
-- Singleton
-- Facade
-- Strategy
-- Observer
-- Command
+1. Valid income transaction creation.
+2. Valid expense transaction creation.
+3. Rejection of zero or negative transaction amounts.
+4. Rejection of empty transaction categories.
+5. IncomeFactory transaction creation.
+6. ExpenseFactory transaction creation.
+7. Factory rejection of negative amounts.
+8. Factory rejection of empty categories.
+
+## Example Application Menu
+
+```text
+====================================
+       SMART EXPENSE MANAGER
+====================================
+
+1. Add Income
+2. Add Expense
+3. View Transactions
+4. View Balance
+5. Exit
+```
+
+## Future Improvements
+
+- Implement additional GoF design patterns where appropriate.
+- Add persistent transaction storage.
+- Introduce budget planning and expense categorization.
+- Improve the user interface.
+
+## Author
+
+**Aqib Shahzad**
+
+GitHub: [Aqib462-shazad](https://github.com/Aqib462-shazad)
