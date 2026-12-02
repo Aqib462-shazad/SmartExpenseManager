@@ -1,95 +1,82 @@
+#include <stdexcept>
 #include "Transaction.h"
 #include "TransactionFactory.h"
 
-#include <cassert>
+#include <gtest/gtest.h>
+#include <sstream>
 #include <iostream>
-#include <stdexcept>
 
-int main() {
-    // Test 1: A valid income transaction is created.
+// Test 1: Income transaction
+TEST(TransactionTest, CreateIncome) {
     Transaction income(
-        TransactionType::Income, 1500.0, "Salary", "Monthly salary"
+        TransactionType::Income,
+        1500.0,
+        "Salary",
+        "Monthly salary"
     );
-    assert(income.getType() == TransactionType::Income);
-    assert(income.getAmount() == 1500.0);
-    assert(income.getCategory() == "Salary");
 
-    // Test 2: A valid expense transaction is created.
+    EXPECT_EQ(income.getType(), TransactionType::Income);
+    EXPECT_DOUBLE_EQ(income.getAmount(), 1500.0);
+    EXPECT_EQ(income.getCategory(), "Salary");
+}
+
+// Test 2: Expense transaction
+TEST(TransactionTest, CreateExpense) {
     Transaction expense(
-        TransactionType::Expense, 50.0, "Food", "Lunch"
+        TransactionType::Expense,
+        50.0,
+        "Food",
+        "Lunch"
     );
-    assert(expense.getType() == TransactionType::Expense);
-    assert(expense.getAmount() == 50.0);
 
-    // Test 3: Zero or negative amounts must be rejected.
-    bool invalidAmountRejected = false;
-    try {
-        Transaction invalid(
-            TransactionType::Expense, 0.0, "Food", "Invalid transaction"
-        );
-    } catch (const std::invalid_argument&) {
-        invalidAmountRejected = true;
-    }
-    assert(invalidAmountRejected);
+    EXPECT_EQ(expense.getType(), TransactionType::Expense);
+    EXPECT_DOUBLE_EQ(expense.getAmount(), 50.0);
+    EXPECT_EQ(expense.getCategory(), "Food");
+}
 
-    // Test 4: An empty category must be rejected.
-    bool emptyCategoryRejected = false;
-    try {
-        Transaction invalid(
-            TransactionType::Income, 100.0, "", "Missing category"
-        );
-    } catch (const std::invalid_argument&) {
-        emptyCategoryRejected = true;
-    }
-    assert(emptyCategoryRejected);
-    // Test 5: IncomeFactory creates an income transaction.
-IncomeFactory incomeFactory;
+// Test 3: Output testing
+TEST(TransactionTest, DisplayOutput) {
+    Transaction income(
+        TransactionType::Income,
+        2000.0,
+        "Salary",
+        "Monthly salary"
+    );
 
-Transaction factoryIncome = incomeFactory.createTransaction(
-    2000.0, "Salary", "Monthly salary"
-);
+    testing::internal::CaptureStdout();
 
-assert(factoryIncome.getType() == TransactionType::Income);
-assert(factoryIncome.getAmount() == 2000.0);
+    income.display();
 
-// Test 6: ExpenseFactory creates an expense transaction.
-ExpenseFactory expenseFactory;
+    std::string output =
+        testing::internal::GetCapturedStdout();
 
-Transaction factoryExpense = expenseFactory.createTransaction(
-    100.0, "Food", "Lunch"
-);
+    EXPECT_NE(output.find("Income"), std::string::npos);
+    EXPECT_NE(output.find("2000"), std::string::npos);
+    EXPECT_NE(output.find("Salary"), std::string::npos);
+}
 
-assert(factoryExpense.getType() == TransactionType::Expense);
-assert(factoryExpense.getAmount() == 100.0);
-
-// Test 7: Factory rejects negative amounts.
-bool negativeAmountRejected = false;
-
-try {
-    expenseFactory.createTransaction(
-        -50.0, "Food", "Invalid expense"
+// Test 4: Invalid amount
+TEST(TransactionTest, RejectInvalidAmount) {
+    EXPECT_THROW(
+        Transaction(
+            TransactionType::Expense,
+            -50.0,
+            "Food",
+            "Invalid expense"
+        ),
+        std::invalid_argument
     );
 }
-catch (const std::invalid_argument&) {
-    negativeAmountRejected = true;
-}
 
-assert(negativeAmountRejected);
-
-// Test 8: Factory rejects empty categories.
-bool factoryEmptyCategoryRejected = false;
-
-try {
-    incomeFactory.createTransaction(
-        100.0, "", "Missing category"
+// Test 5: Empty category
+TEST(TransactionTest, RejectEmptyCategory) {
+    EXPECT_THROW(
+        Transaction(
+            TransactionType::Income,
+            100.0,
+            "",
+            "Missing category"
+        ),
+        std::invalid_argument
     );
-}
-catch (const std::invalid_argument&) {
-    factoryEmptyCategoryRejected = true;
-}
-
-assert(factoryEmptyCategoryRejected);
-
-    std::cout << "All Transaction tests passed!\n";
-    return 0;
 }

@@ -1,3 +1,4 @@
+
 # Smart Expense Manager
 
 A console-based Smart Expense Management System developed in C++17. The project demonstrates Object-Oriented Programming (OOP), SOLID principles, software design patterns, and unit testing.
@@ -11,15 +12,16 @@ A console-based Smart Expense Management System developed in C++17. The project 
 - Calculate total expenses.
 - Display current financial balance.
 - Validate transaction amounts and categories.
-- Use Factory Method Design Pattern to create income and expense transactions.
-- Unit testing using CTest.
+- Use the Factory Method Design Pattern to create income and expense transactions.
+- Perform unit testing using GoogleTest and CTest.
 
 ## Technologies Used
 
 - **Programming Language:** C++17
 - **Build System:** CMake 3.16+
 - **Compiler:** GCC, Clang, or MSVC
-- **Testing Framework:** CTest with C++ assertions
+- **Testing Framework:** GoogleTest with CTest
+- **Documentation Tool:** Doxygen
 - **Version Control:** Git and GitHub
 - **Design Pattern:** Factory Method
 
@@ -44,6 +46,10 @@ This separates transaction creation from the main application logic and makes th
 ```text
 SmartExpenseManager/
 │
+├── docs/
+│   └── html/
+│       └── index.html
+│
 ├── include/
 │   ├── Transaction.h
 │   ├── TransactionFactory.h
@@ -60,6 +66,7 @@ SmartExpenseManager/
 │
 ├── .gitignore
 ├── CMakeLists.txt
+├── Doxyfile
 └── README.md
 ```
 
@@ -67,7 +74,7 @@ SmartExpenseManager/
 
 - C++17 compatible compiler (GCC, Clang, or MSVC).
 - CMake version 3.16 or newer.
-- Git (optional, for cloning the repository).
+- Internet connection during the initial CMake configuration to download GoogleTest.
 
 ## Build Instructions
 
@@ -106,7 +113,7 @@ On Linux:
 
 ## Run Unit Tests
 
-The project includes unit tests for transaction validation and Factory Method implementation.
+The project includes five GoogleTest test cases.
 
 Run the tests using:
 
@@ -116,14 +123,29 @@ ctest --test-dir build --output-on-failure
 
 The tests cover:
 
-1. Valid income transaction creation.
-2. Valid expense transaction creation.
-3. Rejection of zero or negative transaction amounts.
-4. Rejection of empty transaction categories.
-5. IncomeFactory transaction creation.
-6. ExpenseFactory transaction creation.
-7. Factory rejection of negative amounts.
-8. Factory rejection of empty categories.
+1. Creation of a valid income transaction.
+2. Creation of a valid expense transaction.
+3. Verification of transaction display output.
+4. Rejection of negative transaction amounts.
+5. Rejection of empty transaction categories.
+
+## Generate Doxygen Documentation
+
+Doxygen is used to generate HTML documentation from the documentation comments in the header files.
+
+Make sure Doxygen is installed on your computer.
+
+From the project root directory, run:
+
+```bash
+doxygen Doxyfile
+```
+
+The generated HTML documentation can be opened using:
+
+```text
+docs/html/index.html
+```
 
 ## Example Application Menu
 

@@ -17,7 +17,19 @@ add_executable(SmartExpenseManager
 
 target_include_directories(SmartExpenseManager PRIVATE include)
 
-# Unit testing
+# GoogleTest configuration
+include(FetchContent)
+
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+
+FetchContent_Declare(
+    googletest
+    URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip
+)
+
+FetchContent_MakeAvailable(googletest)
+
+# GoogleTest unit testing
 enable_testing()
 
 add_executable(TransactionTests
@@ -28,4 +40,9 @@ add_executable(TransactionTests
 
 target_include_directories(TransactionTests PRIVATE include)
 
-add_test(NAME TransactionTests COMMAND TransactionTests)
+target_link_libraries(TransactionTests
+    PRIVATE GTest::gtest_main
+)
+
+include(GoogleTest)
+gtest_discover_tests(TransactionTests)
